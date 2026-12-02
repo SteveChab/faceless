@@ -94,7 +94,7 @@
     /* a press away from the middle moves toward that side at once (tap or hold an arrow); a drag from anywhere steers */
     const side = (px, py, r) => {
       let dx = px - r.width / 2, dy = py - r.height / 2; if (!ax.includes('x')) dx = 0; if (!ax.includes('y')) dy = 0;
-      const nx = Math.abs(dx) / (r.width / 2), ny = Math.abs(dy) / (r.height / 2); if (Math.max(nx, ny) < .35) return '';
+      const nx = Math.abs(dx) / (r.width / 2), ny = Math.abs(dy) / (r.height / 2); if (Math.max(nx, ny) < .2) return '';
       return nx > ny ? (dx < 0 ? 'l' : 'r') : (dy < 0 ? 'u' : 'd');
     };
     el.onpointerdown = (e) => {

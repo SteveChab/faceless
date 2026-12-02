@@ -597,6 +597,7 @@
     $('#svname').textContent = S.started ? t.name : '';
     $('#svsub').textContent = S.started ? t.album + ' · ' + fmt(S.pos) + ' / ' + fmt(S.dur) : '';
     $('#svclk').textContent = $('#clock').textContent;
+    if (S.started && t.album) paintArt($('#svart'), t.album); /* follow the track that is playing */
     $('.svtxt .cap', $('#saver')).hidden = !S.started;
   }
   function showSaver() {
